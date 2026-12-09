@@ -24,6 +24,30 @@
           "value": "论文在矩阵阶数为 3 和 4 时，用正拉丁方型结构计算秩距离图中最大团的指示向量凸包的维数。本题考察这一结构能否推广到指定的更高阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first positive admissible orders are m = 3 and 4, both with d = 3. At all admissible orders d is positive and at most m. Characteristic two is included, and the residue-zero branch starts at four.",
+        "correspondence": {
+          "conclusion": "For each admissible field and order the graph must admit positive integers n and t, have n² vertices and valency t(n−1), and have restricted adjacency spectrum exactly {n−t, −t}.",
+          "correspondence": "The finite-field instances and natural-number binders give the source domain. The matrix subtype and graph encode the rank relation, and the existential graph predicate implements the three requirements of §2.3, including both directions of spectrum membership.",
+          "definitions": "The vertex set is the full space of symmetric matrices over the finite field. The graph uses rank of the matrix difference for adjacency. Latin-square type requires a positive square order and parameter, the prescribed valency at every vertex, and the two exact restricted real eigenvalues.",
+          "hypotheses": "K varies over finite fields of every characteristic. The matrix order is positive, and each residue class modulo four selects its threshold. The parity in each class makes division by two exact.",
+          "reviewer": "site-review-y9U5u9t-VhVKuR9lXMdvZi-wyQB0iAFLMcfF__PozAo",
+          "scope": "The frozen target expresses the joint assertion for both residue classes. Propositions 6.4 and 6.5 establish its first two orders. The separately stated residue-zero branch and the higher-order clique-polytope dimension question have distinct outcomes and source coordinates.",
+          "source_statement": "The final paragraph of §6.3 on printed page 34 asks whether the relation “rank at least d” is of Latin-square type for all such m. The preceding sentence specifies both formulas for d, and the opening of §2.3 on page 5 fixes the positive type."
+        },
+        "dependencies": "The statement uses finite simple graphs, real numbers and matrix rank from the frozen Mathlib imports. The mathematical correspondence uses Lee's definition and the rank relation from §6.3. The later citation is a separate proof submission.",
+        "domains": "Matrix entries lie in the arbitrary finite field K and rows and columns are indexed by Fin m. The order, threshold and type parameters are natural numbers, and the adjacency eigenvalues and eigenfunctions are real.",
+        "evidence": {
+          "audit_sha256": "db99fb5b77722285e4352fdd7c66d0beb3e0ec58bb8ac3a0290d37e8c5736f39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "df6d048c99f0f2050b2fdd8071515d669ee40a23c531bd558c2091f65ec362af"
+        },
+        "nonvacuity": "The cases m = 3 and m = 4 are admitted over GF(2) and every other finite field. In both branches the zero and identity matrices give an adjacent pair since rank(I) = m ≥ d. Lee proves the two initial cases in the source.",
+        "preparer": "site-publication-d5bf7e47070eb99e33d14f000060fdf41a774f2d",
+        "reviewer": "site-review-y9U5u9t-VhVKuR9lXMdvZi-wyQB0iAFLMcfF__PozAo",
+        "source_sha256": "e5900b7e91d9510af44f265540fc4b3a18a7c29ecd1d5db98e3f52904a1c7e20",
+        "target_digest": "b70be561c8bcc5d0ebd0291c42fabb3c4b1ee4a1924a0ddb6dca2fc649f30fe3"
+      },
       "source": {
         "authors": [
           "Jon Lee"
@@ -34,7 +58,7 @@
         "revision": "d5bf7e47070eb99e33d14f000060fdf41a774f2d",
         "sha256": "e5900b7e91d9510af44f265540fc4b3a18a7c29ecd1d5db98e3f52904a1c7e20"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b70be561c8bcc5d0ebd0291c42fabb3c4b1ee4a1924a0ddb6dca2fc649f30fe3"
     }
   }

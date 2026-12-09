@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-135546-0643-LeeSymmetricRankThresholdLatinSquareType",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(K\\) be any finite field and let \\(m\\) be a positive integer with \\(m\\equiv 3\\pmod 4\\) or \\(m\\equiv 0\\pmod 4\\). Set \\(d=(m+3)/2\\) if \\(m\\equiv 3\\pmod 4\\) and \\(d=(m+2)/2\\) if \\(m\\equiv 0\\pmod 4\\). Let \\(V\\) be the set of all symmetric \\(m\\times m\\) matrices over \\(K\\). Join distinct \\(A,B\\in V\\) when \\(\\operatorname{rank}_K(A-B)\\ge d\\).\n\nFor every such \\(K\\) and \\(m\\), do there exist positive integers \\(n,t\\) such that \\(|V|=n^2\\), every vertex has degree \\(t(n-1)\\), and the set of restricted adjacency eigenvalues is exactly \\(\\{n-t,-t\\}\\)?",
+          "title": "Are rank-threshold graphs on symmetric matrices always of positive Latin-square type? (Lee, §6.3)",
+          "value": "The question asks whether the positive Latin-square-type structure used to compute the dimensions of the convex hulls of largest rank-distance cliques in matrix orders 3 and 4 persists in the specified higher orders."
+        },
+        "zh": {
+          "statement": "设 \\(K\\) 为任意有限域，\\(m\\) 为正整数，且 \\(m\\equiv 3\\pmod 4\\) 或 \\(m\\equiv 0\\pmod 4\\)。当 \\(m\\equiv 3\\pmod 4\\) 时取 \\(d=(m+3)/2\\)，当 \\(m\\equiv 0\\pmod 4\\) 时取 \\(d=(m+2)/2\\)。令 \\(V\\) 为 \\(K\\) 上所有对称 \\(m\\times m\\) 矩阵的集合。当互异的 \\(A,B\\in V\\) 满足 \\(\\operatorname{rank}_K(A-B)\\ge d\\) 时连边。\n\n对每个这样的 \\(K\\) 和 \\(m\\)，是否都存在正整数 \\(n,t\\)，使得 \\(|V|=n^2\\)，每个顶点的度均为 \\(t(n-1)\\)，并且限制邻接特征值的集合恰为 \\(\\{n-t,-t\\}\\)？",
+          "title": "对称矩阵的秩阈值图总是正拉丁方型吗？（Lee，第 6.3 节）",
+          "value": "论文在矩阵阶数为 3 和 4 时，用正拉丁方型结构计算秩距离图中最大团的指示向量凸包的维数。本题考察这一结构能否推广到指定的更高阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jon Lee"
+        ],
+        "locator": "arXiv:2611.12780v1, final paragraph of §6.3 after Proposition 6.5 (printed and PDF p. 34). The positive Latin-square-type definition is in §2.3 (printed and PDF p. 5).",
+        "path": "README.md",
+        "prior_credit": "Jon Lee establishes the cases m = 3 and m = 4 for all finite fields in Propositions 6.4 and 6.5. The TrureTuring contributors refute the universal claim in LeePositiveLatinSquareType.result using the binary rank-threshold graph at m = 7 and d = 5, whose valency fails the required divisibility.",
+        "revision": "d5bf7e47070eb99e33d14f000060fdf41a774f2d",
+        "sha256": "e5900b7e91d9510af44f265540fc4b3a18a7c29ecd1d5db98e3f52904a1c7e20"
+      },
+      "state": "preparing",
+      "target_digest": "b70be561c8bcc5d0ebd0291c42fabb3c4b1ee4a1924a0ddb6dca2fc649f30fe3"
+    }
+  }
 }

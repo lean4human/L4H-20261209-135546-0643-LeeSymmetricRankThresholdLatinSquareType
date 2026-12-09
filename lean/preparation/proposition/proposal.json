@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(K\\) be any finite field and let \\(m\\) be a positive integer with \\(m\\equiv 3\\pmod 4\\) or \\(m\\equiv 0\\pmod 4\\).",
+      "id": "finite-fields-and-orders",
+      "lean_fragment": "∀ (K : Type) [Field K] [Finite K] (m d : ℕ), 0 < m →\n    ((m % 4 = 3 ∧ d = (m + 3) / 2) ∨ (m % 4 = 0 ∧ d = (m + 2) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set \\(d=(m+3)/2\\) if \\(m\\equiv 3\\pmod 4\\) and \\(d=(m+2)/2\\) if \\(m\\equiv 0\\pmod 4\\).",
+      "id": "dimension-dependent-thresholds",
+      "lean_fragment": "((m % 4 = 3 ∧ d = (m + 3) / 2) ∨ (m % 4 = 0 ∧ d = (m + 2) / 2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(V\\) be the set of all symmetric \\(m\\times m\\) matrices over \\(K\\).",
+      "id": "symmetric-matrix-vertices",
+      "lean_fragment": "private def SymmetricMatrix (K : Type) (m : ℕ) :=\n  {A : Matrix (Fin m) (Fin m) K // ∀ i j, A i j = A j i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join distinct \\(A,B\\in V\\) when \\(\\operatorname{rank}_K(A-B)\\ge d\\).",
+      "id": "rank-threshold-adjacency",
+      "lean_fragment": "Adj A B := A ≠ B ∧ d ≤ (A.val - B.val).rank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such \\(K\\) and \\(m\\), do there exist positive integers \\(n,t\\) such that \\(|V|=n^2\\)",
+      "id": "positive-parameters-and-square-order",
+      "lean_fragment": "∃ n t : ℕ, 0 < n ∧ 0 < t ∧ Fintype.card V = n ^ 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every vertex has degree \\(t(n-1)\\)",
+      "id": "valency-at-every-vertex",
+      "lean_fragment": "(∀ A, G.degree A = t * (n - 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The restricted adjacency spectrum is taken over \\(\\mathbb{R}\\) on the subspace orthogonal to the all-ones vector. Thus \\(\\lambda\\in\\mathbb{R}\\) belongs to it exactly when there is a nonzero function \\(f:V\\to\\mathbb{R}\\) with \\(\\sum_{A\\in V} f(A)=0\\) and \\(\\sum_{B\\sim A} f(B)=\\lambda f(A)\\) for every \\(A\\in V\\).",
+      "id": "exact-restricted-adjacency-spectrum",
+      "lean_fragment": "∀ eigenvalue : ℝ, (eigenvalue = (n : ℝ) - (t : ℝ) ∨ eigenvalue = -(t : ℝ)) ↔\n      ∃ f : V → ℝ, f ≠ 0 ∧ (∑ A, f A) = 0 ∧\n        ∀ A, (∑ B ∈ G.neighborFinset A, f B) = eigenvalue * f A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5bf7e47070eb99e33d14f000060fdf41a774f2d",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the two dimension cases as one universal proposition. It models symmetric matrices, rank-threshold adjacency and the complete restricted real spectrum by finite sums over vertices and neighbors.",
+      "credit": "Jon Lee posed the question in arXiv:2611.12780v1, §6.3, and proved the base cases in Propositions 6.4 and 6.5. The TrureTuring contributors supply the later formal refutation at the binary instance m = 7 and d = 5.",
+      "motivation": "Lee uses positive Latin-square type to obtain dimension formulas for the convex hulls of rank-distance clique indicators in matrix orders three and four. The question asks whether the same spectral structure holds at both specified thresholds in all admissible orders.",
+      "statement": "Let \\(K\\) be any finite field and let \\(m\\) be a positive integer with \\(m\\equiv 3\\pmod 4\\) or \\(m\\equiv 0\\pmod 4\\). Set \\(d=(m+3)/2\\) if \\(m\\equiv 3\\pmod 4\\) and \\(d=(m+2)/2\\) if \\(m\\equiv 0\\pmod 4\\). Let \\(V\\) be the set of all symmetric \\(m\\times m\\) matrices over \\(K\\). Join distinct \\(A,B\\in V\\) when \\(\\operatorname{rank}_K(A-B)\\ge d\\).\n\nFor every such \\(K\\) and \\(m\\), do there exist positive integers \\(n,t\\) such that \\(|V|=n^2\\), every vertex has degree \\(t(n-1)\\), and the set of restricted adjacency eigenvalues is exactly \\(\\{n-t,-t\\}\\)?",
+      "title": "Are rank-threshold graphs on symmetric matrices always of positive Latin-square type? (Lee, §6.3)"
+    },
+    "zh": {
+      "contribution": "Lean 把两类阶数写入同一个全称命题，用对称矩阵子类型表示顶点，用矩阵差的秩定义邻接，用顶点和邻点上的实数有限和表达完整的限制谱。",
+      "credit": "Jon Lee 在 arXiv:2611.12780v1 第 6.3 节末段提出问题，并在命题 6.4 和 6.5 证明三阶、四阶情形。TrureTuring 贡献者后来用二元域上七阶、阈值五的图给出形式化否证。",
+      "motivation": "Lee 用正拉丁方型结构求出三阶和四阶对称矩阵秩距离团的指示向量凸包维数。他在第 6.3 节询问这一谱结构是否适用于两类指定阈值下的全部阶数。",
+      "statement": "设 \\(K\\) 为任意有限域，\\(m\\) 为正整数，且 \\(m\\equiv 3\\pmod 4\\) 或 \\(m\\equiv 0\\pmod 4\\)。当 \\(m\\equiv 3\\pmod 4\\) 时取 \\(d=(m+3)/2\\)，当 \\(m\\equiv 0\\pmod 4\\) 时取 \\(d=(m+2)/2\\)。令 \\(V\\) 为 \\(K\\) 上所有对称 \\(m\\times m\\) 矩阵的集合。当互异的 \\(A,B\\in V\\) 满足 \\(\\operatorname{rank}_K(A-B)\\ge d\\) 时连边。\n\n对每个这样的 \\(K\\) 和 \\(m\\)，是否都存在正整数 \\(n,t\\)，使得 \\(|V|=n^2\\)，每个顶点的度均为 \\(t(n-1)\\)，并且限制邻接特征值的集合恰为 \\(\\{n-t,-t\\}\\)？",
+      "title": "对称矩阵的秩阈值图总是正拉丁方型吗？（Lee，第 6.3 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-135546-0643-LeeSymmetricRankThresholdLatinSquareType",
+  "review_scope": {
+    "boundary_cases": "The first positive admissible orders are m = 3 and 4, both with d = 3. At all admissible orders d is positive and at most m. Characteristic two is included, and the residue-zero branch starts at four.",
+    "correspondence": {
+      "conclusion": "For each admissible field and order the graph must admit positive integers n and t, have n² vertices and valency t(n−1), and have restricted adjacency spectrum exactly {n−t, −t}.",
+      "correspondence": "The finite-field instances and natural-number binders give the source domain. The matrix subtype and graph encode the rank relation, and the existential graph predicate implements the three requirements of §2.3, including both directions of spectrum membership.",
+      "definitions": "The vertex set is the full space of symmetric matrices over the finite field. The graph uses rank of the matrix difference for adjacency. Latin-square type requires a positive square order and parameter, the prescribed valency at every vertex, and the two exact restricted real eigenvalues.",
+      "hypotheses": "K varies over finite fields of every characteristic. The matrix order is positive, and each residue class modulo four selects its threshold. The parity in each class makes division by two exact.",
+      "reviewer": "site-review-y9U5u9t-VhVKuR9lXMdvZi-wyQB0iAFLMcfF__PozAo",
+      "scope": "The frozen target expresses the joint assertion for both residue classes. Propositions 6.4 and 6.5 establish its first two orders. The separately stated residue-zero branch and the higher-order clique-polytope dimension question have distinct outcomes and source coordinates.",
+      "source_statement": "The final paragraph of §6.3 on printed page 34 asks whether the relation “rank at least d” is of Latin-square type for all such m. The preceding sentence specifies both formulas for d, and the opening of §2.3 on page 5 fixes the positive type."
+    },
+    "dependencies": "The statement uses finite simple graphs, real numbers and matrix rank from the frozen Mathlib imports. The mathematical correspondence uses Lee's definition and the rank relation from §6.3. The later citation is a separate proof submission.",
+    "domains": "Matrix entries lie in the arbitrary finite field K and rows and columns are indexed by Fin m. The order, threshold and type parameters are natural numbers, and the adjacency eigenvalues and eigenfunctions are real.",
+    "nonvacuity": "The cases m = 3 and m = 4 are admitted over GF(2) and every other finite field. In both branches the zero and identity matrices give an adjacent pair since rank(I) = m ≥ d. Lee proves the two initial cases in the source.",
+    "preparer": "site-publication-d5bf7e47070eb99e33d14f000060fdf41a774f2d",
+    "reviewer": "site-review-y9U5u9t-VhVKuR9lXMdvZi-wyQB0iAFLMcfF__PozAo",
+    "source_sha256": "e5900b7e91d9510af44f265540fc4b3a18a7c29ecd1d5db98e3f52904a1c7e20",
+    "target_digest": "b70be561c8bcc5d0ebd0291c42fabb3c4b1ee4a1924a0ddb6dca2fc649f30fe3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jon Lee"
+    ],
+    "locator": "arXiv:2611.12780v1, final paragraph of §6.3 after Proposition 6.5 (printed and PDF p. 34). The positive Latin-square-type definition is in §2.3 (printed and PDF p. 5).",
+    "path": "README.md",
+    "prior_credit": "Jon Lee establishes the cases m = 3 and m = 4 for all finite fields in Propositions 6.4 and 6.5. The TrureTuring contributors refute the universal claim in LeePositiveLatinSquareType.result using the binary rank-threshold graph at m = 7 and d = 5, whose valency fails the required divisibility.",
+    "revision": "d5bf7e47070eb99e33d14f000060fdf41a774f2d",
+    "sha256": "e5900b7e91d9510af44f265540fc4b3a18a7c29ecd1d5db98e3f52904a1c7e20"
+  },
+  "source_digest": "e5900b7e91d9510af44f265540fc4b3a18a7c29ecd1d5db98e3f52904a1c7e20",
+  "sources": {
+    "README.md": {
+      "sha256": "e5900b7e91d9510af44f265540fc4b3a18a7c29ecd1d5db98e3f52904a1c7e20"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Data.Real.Basic\nimport Mathlib.LinearAlgebra.Matrix.Rank\n\nopen scoped BigOperators\n\nprivate def SymmetricMatrix (K : Type) (m : ℕ) :=\n  {A : Matrix (Fin m) (Fin m) K // ∀ i j, A i j = A j i}\n\nprivate instance {K : Type} [Finite K] (m : ℕ) : Finite (SymmetricMatrix K m) :=\n  inferInstanceAs (Finite {A : Matrix (Fin m) (Fin m) K // ∀ i j, A i j = A j i})\n\nprivate theorem rank_neg {K : Type} [Field K] {m : ℕ} (A : Matrix (Fin m) (Fin m) K) :\n    (-A).rank = A.rank := by\n  rw [← neg_one_smul K A]\n  exact A.rank_smul_of_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero (by simp))\n\nprivate def rankGraph (K : Type) [Field K] (m d : ℕ) :\n    SimpleGraph (SymmetricMatrix K m) where\n  Adj A B := A ≠ B ∧ d ≤ (A.val - B.val).rank\n  symm := ⟨by\n    intro A B h\n    refine ⟨h.1.symm, ?_⟩\n    rw [← neg_sub A.val B.val, rank_neg]\n    exact h.2⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\nprivate noncomputable def positiveLatinSquareType {V : Type} [Finite V]\n    (G : SimpleGraph V) : Prop :=\n  letI : Fintype V := Fintype.ofFinite V\n  letI (A : V) : Fintype (G.neighborSet A) := Fintype.ofFinite _\n  ∃ n t : ℕ, 0 < n ∧ 0 < t ∧ Fintype.card V = n ^ 2 ∧\n    (∀ A, G.degree A = t * (n - 1)) ∧\n    ∀ eigenvalue : ℝ, (eigenvalue = (n : ℝ) - (t : ℝ) ∨ eigenvalue = -(t : ℝ)) ↔\n      ∃ f : V → ℝ, f ≠ 0 ∧ (∑ A, f A) = 0 ∧\n        ∀ A, (∑ B ∈ G.neighborFinset A, f B) = eigenvalue * f A\n\n/-- Lee's question for both dimension classes and every finite field. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Finite K] (m d : ℕ), 0 < m →\n    ((m % 4 = 3 ∧ d = (m + 3) / 2) ∨ (m % 4 = 0 ∧ d = (m + 2) / 2)) →\n    positiveLatinSquareType (rankGraph K m d)\n",
+    "state": "preparing",
+    "target_digest": "b70be561c8bcc5d0ebd0291c42fabb3c4b1ee4a1924a0ddb6dca2fc649f30fe3"
+  },
+  "target_id": "proposition"
+}

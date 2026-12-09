@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The residue-zero case starts at m = 4 because positivity rules out m = 0. The residue-three case starts at m = 3.",
+      "clause": "finite-fields-and-orders",
+      "conclusion": "The conclusion must hold for every admissible field and order, with a new existential choice of the type parameters for each graph.",
+      "definitions": "The Field and Finite instances specify a finite field. The natural order m is positive by the first premise, and percent denotes remainder modulo four.",
+      "dependencies": "Mathlib supplies Field and Finite. The operations on natural numbers express Lee's order and congruences directly.",
+      "hypotheses": "The only field conditions are the field axioms and finiteness. The order must be positive and lie in one of the two residue classes in Lee's final paragraph.",
+      "nonvacuity": "GF(2) with m = 3 and with m = 4 supplies a finite field and a legal order in each of the two classes.",
+      "quantifiers": "The outer universal binders range over the field, the order and the threshold. The following implication restricts the order and selects the threshold for each field and order.",
+      "scope_and_credit": "Lee's §6.3 works over GF(q) for arbitrary finite-field order q. The introductory paragraph on page 32 explicitly treats every characteristic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest order in either class gives d = 3. Adding four to an admissible order adds two to its threshold, preserving 1 ≤ d ≤ m.",
+      "clause": "dimension-dependent-thresholds",
+      "conclusion": "The graph in the proposition uses the threshold given by the applicable branch of the source's last paragraph on page 34.",
+      "definitions": "Remainder tests identify the two order classes. Natural-number division by two is exact because m + 3 is even in the first class and m + 2 is even in the second.",
+      "dependencies": "The formulas use only natural-number addition, remainder and division. The citation to Schmidt explains Lee's choice of thresholds.",
+      "hypotheses": "The left branch ties d = (m + 3)/2 to residue three. The right branch ties d = (m + 2)/2 to residue zero. Both share the positive-order hypothesis.",
+      "nonvacuity": "The pairs (m,d) = (3,3) and (4,3) satisfy the respective disjuncts. The pair (7,5) used by the later refutation also satisfies the first disjunct.",
+      "quantifiers": "For each legal m exactly one disjunct holds with its unique d. Universally binding d and then imposing the corresponding equality implements the source's instruction to set d.",
+      "scope_and_credit": "The two threshold formulas and the general fusion question are in Lee's §6.3 on page 34. Propositions 6.4 and 6.5 handle the two initial orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal coordinates are free, including in characteristic two. The zero matrix and identity each satisfy the subtype predicate.",
+      "clause": "symmetric-matrix-vertices",
+      "conclusion": "The finite graph uses all members of this subtype as vertices, so its order and degree are computed in the full symmetric matrix space.",
+      "definitions": "The subtype predicate A i j = A j i is entrywise symmetry. The ambient matrix type gives the full square matrix space before imposing symmetry.",
+      "dependencies": "Mathlib's Matrix and Lean's Fin implement square indexing. The finite instance restricts the finite ambient matrix type to the symmetry subtype.",
+      "hypotheses": "The coefficients belong to the same finite field fixed by the outer binders. Symmetry is imposed in every characteristic, including on the binary field.",
+      "nonvacuity": "The zero matrix always inhabits the subtype. At positive m, the identity is a second distinct member, since it has a diagonal entry equal to one.",
+      "quantifiers": "Every matrix over K indexed by Fin m on both axes is a vertex exactly when its entries satisfy the symmetry equality for all row and column indices.",
+      "scope_and_credit": "Lee specifies the space V of symmetric m by m matrices over GF(q) at the start of §6.3 on page 32.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank exactly d is included. Equal vertices have no edge, and the source thresholds are positive. Negating a difference preserves its rank even in characteristic two.",
+      "clause": "rank-threshold-adjacency",
+      "conclusion": "There is an edge exactly when the vertices are distinct and the rank of their difference is at least the prescribed threshold.",
+      "definitions": "The values of the subtyped vertices are subtracted as matrices over K. Their Mathlib matrix rank is compared inclusively with d.",
+      "dependencies": "The SimpleGraph fields encode symmetry and looplessness. The rank_neg lemma justifies exchanging the two vertices in the rank inequality.",
+      "hypotheses": "Both vertices lie in the symmetric matrix subtype, and the adjacency conjunct requires that they differ. The threshold is fixed by the outer premise.",
+      "nonvacuity": "At each admissible order the difference of zero and the identity has rank m, so that pair satisfies both adjacency conjuncts.",
+      "quantifiers": "The adjacency predicate applies uniformly to every ordered pair of vertices. Its symmetry gives the undirected relation on distinct pairs asked for by Lee.",
+      "scope_and_credit": "Lee's §6.3 uses the rank-at-least relation on symmetric matrices. For m = 3 and d = 3 it specializes to the nonsingular difference relation in Proposition 6.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities exclude zero parameters. In each admitted order m, m(m+1)/2 is even, which gives the eligible square order q raised to m(m+1)/2.",
+      "clause": "positive-parameters-and-square-order",
+      "conclusion": "The first cardinality requirement is exactly that the graph have n squared vertices for the positive parameter n.",
+      "definitions": "Fintype.card V is the cardinality of the finite vertex set. Positive naturals represent the positive integers n and t in Lee's definition.",
+      "dependencies": "Fintype.ofFinite provides the finite vertex enumeration. Natural-number exponentiation expresses the square in §2.3.",
+      "hypotheses": "Both parameters must be strictly positive, and the square equation must hold with the order of the same graph used for degree and spectrum.",
+      "nonvacuity": "Proposition 6.4 realizes n = q³ and t = q³−q² for m = 3. Proposition 6.5 realizes n = q⁵ and t = q⁵−q² for m = 4, with q at least two.",
+      "quantifiers": "The positive parameters n and t are chosen existentially for each graph. The witnesses are shared by its order, valency and spectral clauses.",
+      "scope_and_credit": "Lee's §2.3 on page 5 explicitly requires positive integers for Latin-square type and defines the negative-parameter type separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since n is positive, subtraction of one in the natural numbers agrees with the nonnegative ordinary integer value n−1.",
+      "clause": "valency-at-every-vertex",
+      "conclusion": "Every vertex must have degree t(n−1). A failure of this equation at one vertex for every permissible parameter choice refutes the graph predicate.",
+      "definitions": "G.degree A counts the neighbors of A in the finite simple graph. The product t times n minus one in parentheses is the source's valency.",
+      "dependencies": "Mathlib's finite simple graph API equips the neighbor set with a finite enumeration and supplies its cardinality as the degree.",
+      "hypotheses": "The degree uses the rank-threshold graph and the same positive parameters as the square-order and eigenvalue clauses.",
+      "nonvacuity": "The vertex set contains the zero matrix and its neighbor set contains the identity at every admitted threshold, so the degree assertion constrains an actual nonempty neighborhood.",
+      "quantifiers": "The degree equation is universal over vertices after choosing one pair of parameters n and t. The equation therefore expresses regularity of the specified valency.",
+      "scope_and_credit": "The degree condition is Lee's §2.3. In the subsequent TrureTuring result, the required degree fails at the zero vertex for GF(2), m = 7 and d = 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two values differ by n > 0, and the code subtracts in the reals after casting n and t. The negative eigenvalue is expressed as real negation.",
+      "clause": "exact-restricted-adjacency-spectrum",
+      "conclusion": "The forward implication realizes both listed real eigenvalues. The reverse implication rules out further restricted eigenvalues. This is equality of the sets of restricted eigenvalues.",
+      "definitions": "The sum-zero condition is orthogonality to the all-ones vector in the standard real inner product. Summing f over the neighbors of A is the A coordinate of the adjacency operator.",
+      "dependencies": "Finite sums over all vertices and over neighborFinset are the coordinates of the real adjacency matrix equation. The real-number import supplies casts and arithmetic.",
+      "hypotheses": "Regularity ensures the orthogonal subspace is invariant under adjacency. The function must be nonzero, as required of an eigenvector.",
+      "nonvacuity": "Two distinct vertices give a nonzero sum-zero function by assigning opposite values, so the restricted space is nontrivial. The eigenvalue equation still needs a witness for each listed value.",
+      "quantifiers": "The equivalence ranges over all real eigenvalue candidates. A witness is one nonzero real function on vertices satisfying the adjacency equation at every vertex.",
+      "scope_and_credit": "Lee's §2.3 on page 5 defines the restricted eigenvalues using orthogonality to the all-ones vector. The frozen README spells out the resulting finite-sum criterion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "df6d048c99f0f2050b2fdd8071515d669ee40a23c531bd558c2091f65ec362af",
+  "repository": "lean4human/L4H-20261209-135546-0643-LeeSymmetricRankThresholdLatinSquareType",
+  "reviewer_operation": "site-review-y9U5u9t-VhVKuR9lXMdvZi-wyQB0iAFLMcfF__PozAo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of Lee's §6.3 on printed page 34 contains one universal question covering both displayed thresholds. The frozen statement retains all finite fields and both positive order classes. The vertex space and rank adjacency agree with the start of §6.3 and its two examples. The square order, common valency, positive parameters and both directions of the exact restricted spectrum account for the entire definition in §2.3. Lee's dimension results and the bound for additive sets motivate the question. The target remains the positive assertion that the source asks whether true, so a later counterexample is submitted as its negation.",
+  "source_digest": "e5900b7e91d9510af44f265540fc4b3a18a7c29ecd1d5db98e3f52904a1c7e20",
+  "target_id": "proposition"
+}
